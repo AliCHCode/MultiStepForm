@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Step Form</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdn.cursors-4u.net/cursors/animated/oth3-11-51736d03-32.css">
+</head>
+<body>
+    <form class="formMainContainer">
+
+        <nav class="navContainer">
+            <ol>
+                <li class="activePage">
+                    <h3>Step 1</h3>
+                    <p>YOUR INFO</p>
+                </li>
+                <li class="">
+                    <h3>Step 2</h3>
+                    <p>SELECT PLAN</p>
+                </li>
+                <li class="">
+                    <h3>Step 3</h3>
+                    <p>ADD-ONS</p>
+                </li>
+                <li class="">
+                    <h3>Step 4</h3>
+                    <p>SUMMARY</p>
+                </li>
+            </ol>
+        </nav>
+        
+        <aside class="indexContainer containerOne">
+                
+            <header class="headInfoSection">
+                <h2>Personal info</h2>
+                <p>Please provide your name, email address, and phone number.</p>
+            </header>
+            
+            <fieldset class="formPageOne">
+                <div class="labelContainer">
+                    <label for="name">Name</label>
+                    <p class="requiredText hidden">This field is required</p>
+                </div>
+                <input class="inputField" type="text" id="name" placeholder="e.g. Stephen King">
+                
+                <div class="labelContainer">
+                    <label for="email">Email Address</label>
+                    <p class="requiredText hidden">This field is required</p>
+                </div>
+                <input class="inputField" type="email" id="email" placeholder="e.g. stephenking@lorem.com">
+                
+                <div class="labelContainer">
+                    <label for="phone">Phone Number</label>
+                    <p class="requiredText hidden">This field is required</p>
+                </div>
+                <input class="inputField" type="tel" id="phone" placeholder="e.g. +1 234 567 890">
+            </fieldset>
+            
+            <footer class="buttonSection">
+                <button type="button" id="goBackButton" class="guideButton previousButton hidden">Go Back</button>
+                <button type="submit" id="submitFormButton" class="guideButton cofirmButton hidden">Confirm</button>
+                <button type="button" id="nextStepButton" class="guideButton nextButton nextButtonPageOne">Next Step</button>
+            </footer>
+                
+        </aside>
+
+        <aside class="indexContainer containerTwo dNone">
+                
+            <header class="headInfoSection">
+                <h2>Select Your plan</h2>
+                <p>You have to option of monthly or yearly billing.</p>
+            </header>
+            
+            <fieldset class="formPageTwo">
+                <div class="planSelectContainer">
+                    <label class="planCard">
+                        <input class="planRadioInputs" type="radio" name="plan" value="arcade" checked>
+                        <img class="planCardIcons" src="./assets/images/icon-arcade.svg" alt="icon">
+                        <h3 class="planNameText">Arcade</h3>
+                        <p class="priceText activePlanText">$9/mo</p>
+                        <p class="priceText yearlyPlanText">$90/yr</p>
+                        <span class="yearlyModeTextActive">2 months free</span>
+                    </label>
+
+                    <label class="planCard">
+                        <input class="planRadioInputs" type="radio" name="plan" value="advanced">
+                        <img class="planCardIcons" src="./assets/images/icon-advanced.svg" alt="icon">
+                        <h3 class="planNameText">Advanced</h3>
+                        <p class="priceText activePlanText">$12/mo</p>
+                        <p class="priceText yearlyPlanText">$120/yr</p>
+                        <span class="yearlyModeTextActive">2 months free</span>
+                    </label>
+
+                    <label class="planCard">
+                        <input class="planRadioInputs" type="radio" name="plan" value="pro">
+                        <img class="planCardIcons" src="./assets/images/icon-pro.svg" alt="icon">
+                        <h3 class="planNameText">Pro</h3>
+                        <p class="priceText activePlanText">$15/mo</p>
+                        <p class="priceText yearlyPlanText">$150/yr</p>
+                        <span class="yearlyModeTextActive">2 months free</span>
+                    </label>
+                </div>
+                
+                <div class="switchContainer">
+                    <input type="checkbox" id="switchToggleBox" name="recipe">
+                    <span class="recipeSwitchBoxButton monthlySwitchButton">Monthly</span>
+                    <label class="recipeSwitch" for="switchToggleBox"></label>
+                    <span class="recipeSwitchBoxButton yearlySwitchButton">yearly</span>
+                </div>
+
+            </fieldset>
+            
+            <footer class="buttonSection">
+                <button type="button" id="goBackButton" class="guideButton previousButton previousButtonPageTwo">Go Back</button>
+                <button type="submit" id="submitFormButton" class="guideButton cofirmButton hidden">Confirm</button>
+                <button type="button" id="nextStepButton" class="guideButton nextButton nextButtonPageTwo">Next Step</button>
+            </footer>
+                
+        </aside>
+
+        <aside class="indexContainer containerThree dNone">
+                
+            <header class="headInfoSection">
+                <h2>Pick add-ons</h2>
+                <p>Add-ons help enhance your gaming experience.</p>
+            </header>
+            
+            <fieldset class="formPageThree">
+                    <label class="planCardTwo">
+                        <input class="planCheckboxInputs" type="checkbox" name="plan" value="Online service">
+                        <div class="planCardInnerSecondSection">
+                            <h3 class="planNameText">Online service</h3>
+                            <p class="infoText">Access to multiplayer games</p>
+                        </div>
+                        <div class="planCardInnerThirdSection">
+                            <p class="priceText activePlanTextTwo">+$1/mo</p>
+                            <p class="priceText yearlyPlanTextTwo">+$10/yr</p>
+                        </div>
+                    </label>
+
+                    <label class="planCardTwo">
+                        <input class="planCheckboxInputs" type="checkbox" name="plan" value="Larger storage">
+                        <div class="planCardInnerSecondSection">
+                            <h3 class="planNameText">Larger storage</h3>
+                            <p class="infoText">Extra 1TB of cloud save</p>
+                        </div>
+                        <div class="planCardInnerThirdSection">
+                            <p class="priceText activePlanTextTwo">+$2/mo</p>
+                            <p class="priceText yearlyPlanTextTwo">+$20/yr</p>
+                        </div>
+                    </label>
+
+                    <label class="planCardTwo">
+                        <input class="planCheckboxInputs" type="checkbox" name="plan" value="Customizable profile">
+                        <div class="planCardInnerSecondSection">
+                            <h3 class="planNameText">Customizable Profile</h3>
+                            <p class="infoText">Custom theme on your profile</p>
+                        </div>
+                        <div class="planCardInnerThirdSection">
+                            <p class="priceText activePlanTextTwo">+$2/mo</p>
+                            <p class="priceText yearlyPlanTextTwo">+$20/yr</p>
+                        </div>
+                    </label>
+            </fieldset>
+            
+            <footer class="buttonSection">
+                <button type="button" id="goBackButton" class="guideButton previousButton previousButtonPagethree">Go Back</button>
+                <button type="submit" id="submitFormButton" class="guideButton cofirmButton hidden">Confirm</button>
+                <button type="button" id="nextStepButton" class="guideButton nextButton nextButtonPagethree">Next Step</button>
+            </footer>
+                
+        </aside>
+
+        <aside class="indexContainer containerFour dNone">
+                
+            <header class="headInfoSection">
+                <h2>Finishing up</h2>
+                <p>Double-check everything looks OK before confirming.</p>
+            </header>
+            
+            <fieldset class="formPageFour">
+                <div class="billContainer">
+
+                    <div class="firstPach">
+                        <div>
+                            <p class="firstPachNameTime">Arcade(Monthly)</p>
+                            <p class="specialChangeButton">Change</p>
+                        </div>
+                        <p class="firstPachPrice">$9/mo</p>
+                    </div>
+                    
+                    <div class="grayLine"></div>
+
+                    <div class="extraPach">
+                        <p class="extraPachName ">Online service</p>
+                        <p class="extraPachPrice ">+$1/mo</p>
+                        <p class="extraPachPrice ">+$10/yr</p>
+                    </div>
+                    
+                    <div class="extraPach">
+                        <p class="extraPachName ">Larger storage</p>
+                        <p class="extraPachPrice ">+$2/mo</p>
+                        <p class="extraPachPrice ">+$20/yr</p>
+                    </div>
+
+                    <div class="extraPach">
+                        <p class="extraPachName ">Customizable profile</p>
+                        <p class="extraPachPrice ">+$2/mo</p>
+                        <p class="extraPachPrice ">+$20/yr</p>
+                    </div>
+
+
+                </div>
+
+                <div class="totalContainer">
+                    <p class="totalTime">Total (per month)</p>
+                    <p class="totalPrice">+$12/mo</p>
+                </div>
+
+            </fieldset>
+            
+            <footer class="buttonSection">
+                <button type="button" id="goBackButton" class="guideButton previousButton previousButtonPageFour">Go Back</button>
+                <button type="submit" id="submitFormButton" class="guideButton cofirmButton">Confirm</button>
+                <button type="button" id="nextStepButton" class="guideButton nextButton dNone">Next Step</button>
+            </footer>
+                
+        </aside>
+
+        <aside class="indexContainer containerFive dNone">
+            
+            <div class="formPageFive">
+
+                <img src="./assets/images/icon-thank-you.svg" alt="completed Icon">
+                <h6>Thank you!</h6>
+                <p>
+                    Thanks for confirming your subscription! We hope you have fun 
+                    using our platform. If you ever need support, please feel free 
+                    to email us at support@loremgaming.com.
+                </p>
+
+
+            </div>
+                
+        </aside>
+
+    </form>
+
+    <script src="./script.js"></script>
+</body>
+</html>
