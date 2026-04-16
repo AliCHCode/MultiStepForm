@@ -40,41 +40,40 @@ function recipeSwitcher(e){
 };
 /*  Burada İkinici sayfamızdaki label ları switch input umuza bağlıyoruz. */
 
-document.querySelector(".nextButtonPageOne")?.addEventListener("click",()=>{
-    
-    let inputs = [...document.querySelectorAll(".inputField")];
-    console.log(inputs);
-    inputs.forEach(item=>{
-        if(item.value.trim()===""){
-            console.log("Bos :",item)
-            item.classList.add("inputFieldMustBeFilled");
-            item.previousElementSibling.querySelector(".requiredText").classList.remove("hidden");
-        }
-        else if(item.value.trim()!==""){
-            console.log("Dolu :",item)
-            item.classList.remove("inputFieldMustBeFilled");
-            item.previousElementSibling.querySelector(".requiredText").classList.add("hidden");
+document.querySelectorAll(".nextButtonPageOne")?.forEach(mainButton=>{
+    mainButton.addEventListener("click",()=>{
+        let inputs = [...document.querySelectorAll(".inputField")];
+        console.log(inputs);
+        inputs.forEach(item=>{
+            if(item.value.trim()===""){
+                console.log("Bos :",item)
+                item.classList.add("inputFieldMustBeFilled");
+                item.previousElementSibling.querySelector(".requiredText").classList.remove("hidden");
+            }
+            else if(item.value.trim()!==""){
+                console.log("Dolu :",item)
+                item.classList.remove("inputFieldMustBeFilled");
+                item.previousElementSibling.querySelector(".requiredText").classList.add("hidden");
+            }
+        })
+        
+        let isHave = [...document.querySelectorAll(".inputField")].every(i=> {return i.value.trim() !== ""})
+        console.log("isHave :",isHave)
+        
+        if(isHave){
+            console.log("boş yok");
+            [...document.querySelector(".navContainer").querySelectorAll("li")][0].classList.remove("activePage");
+            [...document.querySelector(".navContainer").querySelectorAll("li")][1].classList.add("activePage");
+            document.querySelector(".containerOne").classList.add("dNone");
+            document.querySelector(".containerTwo").classList.remove("dNone");
+
+            let pageOneValues = [];
+            [...document.querySelectorAll(".inputField")].forEach(item=>{
+                pageOneValues.push(item.value);
+            });
+            localStorage.setItem("pageOneValues",JSON.stringify(pageOneValues));
         }
     })
-    
-    let isHave = [...document.querySelectorAll(".inputField")].every(i=> {return i.value.trim() !== ""})
-    console.log("isHave :",isHave)
-    
-    if(isHave){
-        console.log("boş yok");
-        [...document.querySelector(".navContainer").querySelectorAll("li")][0].classList.remove("activePage");
-        [...document.querySelector(".navContainer").querySelectorAll("li")][1].classList.add("activePage");
-        document.querySelector(".containerOne").classList.add("dNone");
-        document.querySelector(".containerTwo").classList.remove("dNone");
-
-        let pageOneValues = [];
-        [...document.querySelectorAll(".inputField")].forEach(item=>{
-            pageOneValues.push(item.value);
-        });
-        localStorage.setItem("pageOneValues",JSON.stringify(pageOneValues));
-    }
-
-
 })
 /* Burada ilk sayfamızdaki nex butona event ekleyerek gereklilikleri ve sonrasında yapılacakları yapıyoruz,
     form daki value leri local e kaydediyoruz.*/
