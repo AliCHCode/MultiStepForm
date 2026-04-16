@@ -152,8 +152,25 @@ document.querySelector(".nextButtonPagethree")?.addEventListener("click",()=>{
     }
     document.querySelector(".firstPachPrice").innerHTML=`$${currentPlanPrice}/${pageTwoLocal[1]? "yr" : "mo"}`;
 
-    //[...document.querySelectorAll(".extraPach")]--------------------------------------------------------------
-    
+    [...document.querySelectorAll(".extraPach")].forEach(item=>{item.remove()})
+    let totalExtrasPrice =0;
+    pageThreeLocal.forEach(item=>{
+        let newItem = item.split(",");
+        console.log(newItem[0])
+        console.log(newItem[1])
+        totalExtrasPrice += Number(String(newItem[1])+String(pageTwoLocal[1]? 0 : ""));
+        
+        let extraBıllItems = document.createElement("div");
+        extraBıllItems.classList.add("extraPach");
+        extraBıllItems.innerHTML=`
+            <p class="extraPachName ">${newItem[0]}</p>
+            <p class="extraPachPrice ">+$${newItem[1]}${pageTwoLocal[1]? 0 : ""}/${pageTwoLocal[1]? "yr" : "mo"}</p>
+        `;
+        document.querySelector(".billContainer").insertAdjacentElement("beforeend",extraBıllItems);
+    })
+    console.log(totalExtrasPrice);
+    document.querySelector(".totalTime").innerHTML=`Total (per ${pageTwoLocal[1]?"year":"month"})`;
+    document.querySelector(".totalPrice").innerHTML=`+$${(currentPlanPrice+totalExtrasPrice)}/${pageTwoLocal[1]?"yr":"mo"}`;
 
 })
 /* burada üçüncü sayfamızdaki geri ve ileri butonlarının yapacağı eylemleri tanımlıyoruz,
